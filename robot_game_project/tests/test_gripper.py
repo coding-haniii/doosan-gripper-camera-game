@@ -98,3 +98,13 @@ def test_gripper_switches_manual_to_autonomous_before_drl():
     assert calls == [1, 'run']                      # 수동(0) → 자동(1) 로 바꾼 뒤 DRL 실행
     calls.clear()
     assert g._start_drl('code') and calls == ['run']   # 이미 자동이면 그대로
+
+
+def test_readback_host_auto_uses_the_address_that_routes_to_the_controller():
+    assert g.readback_host({'readback_host': '110.120.1.3'}) == '110.120.1.3'      # 직접 적은 값은 그대로
+    assert g.readback_host({}) is None                                             # 없으면 확인 생략(기존 동작)
+    assert g.readback_host({'readback_host': 'auto', 'controller_host': '127.0.0.1'}) == '127.0.0.1'
+    with pytest.raises(ValueError):
+        g.readback_host({'readback_host': 'auto'})
+    with pytest.raises(ValueError):                                                # 다른 대역 주소(랜선 빠짐)는 거부
+        g.readback_host({'readback_host': 'auto', 'controller_host': '127.1.2.3'})

@@ -221,6 +221,32 @@ def _require_positions(cfg):
 
 
 
+def readback_host(cfg):
+    """[실기] 컨트롤러가 위치 값을 보내올 이 PC 의 IP. 'auto' 면 controller_host 로 나가는 주소를 찾는다.
+
+    PC 마다 IP 가 달라 고정값을 두면 다른 PC 에서는 위치 읽기가 시간 초과된다(펜 집기 실패).
+    UDP 소켓의 connect 는 패킷을 보내지 않고 나가는 인터페이스만 정한다."""
+    host = cfg.get('readback_host')
+    if host != 'auto':
+        return host
+    target = cfg.get('controller_host')
+    if not target:
+        raise ValueError("gripper.readback_host 가 auto 면 gripper.controller_host(로봇 컨트롤러 IP)가 필요합니다")
+    probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        probe.connect((target, 9))
+        local = probe.getsockname()[0]
+    except OSError as exc:
+        raise ValueError(f'컨트롤러 {target} 로 가는 네트워크가 없습니다 (랜선·IP 확인): {exc}') from exc
+    finally:
+        probe.close()
+    # 랜선이 빠져 있으면 기본 경로(Wi-Fi 등)의 주소가 나온다. 컨트롤러는 그 주소로 연결하지 못한다.
+    if local.rsplit('.', 1)[0] != target.rsplit('.', 1)[0]:
+        raise ValueError(f'이 PC 에 컨트롤러 {target} 와 같은 대역의 주소가 없습니다 (찾은 주소 {local}). '
+                         '랜선과 IP 를 확인하거나 gripper.readback_host 에 IP 를 직접 적으세요')
+    return local
+
+
 class FlangeGripper:
     """두산 플랜지 시리얼. DRL 스크립트를 실행하고 끝날 때까지 기다린다."""
     RETRIES = 3
@@ -367,7 +393,7 @@ class FlangeGripper:
             time.sleep(interval_s)
 
     def position(self):
-        host = self.cfg.get('readback_host')
+        host = readback_host(self.cfg)
         port = int(self.cfg.get('readback_port', 20002))
         if not host:
             raise ValueError('gripper.readback_host(컨트롤러에서 보이는 PC IP)가 필요합니다')
