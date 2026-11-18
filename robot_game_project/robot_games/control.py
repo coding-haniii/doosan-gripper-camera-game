@@ -15,7 +15,9 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import queue
+import shlex
 import subprocess
 import sys
 import threading
@@ -29,7 +31,17 @@ from .jog import JogPanel, STEPS_MM, MAX_JOINT_STEP_DEG
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / 'configs' / 'default.yaml'
 TAG = '@@'                       # worker → 창 응답 줄 표시 (라이브러리 출력과 구분)
-ROS_SETUP = 'source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash'
+
+
+def ros_setup(env=None):
+    """게임 창(새 터미널)은 이 프로세스의 환경을 물려받지 않아 ROS 를 다시 불러와야 한다.
+    지금 셸이 불러온 배포판과 작업공간(COLCON_PREFIX_PATH)을 그대로 쓴다. 없으면 ~/ros2_ws."""
+    env = os.environ if env is None else env
+    prefixes = [p for p in env.get('COLCON_PREFIX_PATH', '').split(':') if p] or [str(Path.home() / 'ros2_ws' / 'install')]
+    files = [f"/opt/ros/{env.get('ROS_DISTRO', 'jazzy')}/setup.bash"] + [f'{p}/setup.bash' for p in reversed(prefixes)]
+    return ' && '.join(f'source {shlex.quote(f)}' for f in files)
+
+
 GAMES = {                         # 버튼 이름 → robot_games.app 인자 (펜 집기·반납은 app 이 한다)
     '틱택토': ['--game', '1'],
     '미로': ['--game', '2', '--paper-maze'],
@@ -483,7 +495,7 @@ def run_ui(config_path):
 
         def run():
             if terminal:
-                cmd = f'cd {ROOT} && {ROS_SETUP} && {" ".join(argv)}; echo; read -p "끝났습니다. Enter 로 창 닫기"'
+                cmd = f'cd {shlex.quote(str(ROOT))} && {ros_setup()} && {shlex.join(argv)}; echo; read -p "끝났습니다. Enter 로 창 닫기"'
                 rc = subprocess.call(['gnome-terminal', '--wait', '--title', title, '--', 'bash', '-c', cmd])
             else:
                 p = subprocess.Popen(argv, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)

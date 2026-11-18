@@ -139,3 +139,11 @@ def test_reconnecting_camera_reopens_after_disconnect():
     assert cam.read()[0] and cam.index == 6
     ok, f = cam.read()
     assert ok and f is frame and cam.index == 7
+
+
+def test_ros_setup_reuses_the_sourced_workspaces():
+    from robot_games.control import ros_setup
+    env = {'ROS_DISTRO': 'jazzy', 'COLCON_PREFIX_PATH': '/home/a b/overlay/install:/home/x/ros2_ws/install'}
+    assert ros_setup(env) == ("source /opt/ros/jazzy/setup.bash && source /home/x/ros2_ws/install/setup.bash"
+                              " && source '/home/a b/overlay/install/setup.bash'")
+    assert ros_setup({}).endswith('/ros2_ws/install/setup.bash')        # 불러온 작업공간이 없으면 ~/ros2_ws
