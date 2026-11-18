@@ -3,7 +3,6 @@
 터미널에서 프로젝트 폴더로 이동한 뒤 실행합니다.
 
 ```bash
-cd robot_game_project
 .venv/bin/python robot_games/tictactoe/run_camera.py
 ```
 

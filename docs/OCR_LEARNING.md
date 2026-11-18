@@ -31,7 +31,7 @@ scripts/run_ocr_learn.sh learn
 # (4) 효과 점검: 학습에 안 쓴 run 으로 정답/오인식/실패 측정
 scripts/run_ocr_learn.sh replay --cv 5
 ```
-명령은 `robot_game_project`에서 실행합니다. 새 오인식을 발견하면 `configs/ocr_seed_rules.json` 에 한 줄 추가 → (3) 다시 실행.
+명령은 저장소 폴더에서 실행합니다. 새 오인식을 발견하면 `configs/ocr_seed_rules.json` 에 한 줄 추가 → (3) 다시 실행.
 
 ## 2026-11 로그 기준 결과와 주의
 

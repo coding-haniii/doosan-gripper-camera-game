@@ -6,7 +6,7 @@
 - Robotis Gripper (RH-P12-RN(A), 플랜지 시리얼)
 - Camera (Intel RealSense, 컬러 영상만 사용)
 
-코드는 모두 [`robot_game_project/`](robot_game_project/) 안에 있습니다. 설비 값, 보정 절차, 실기에서 겪은 문제는 [`docs/REAL_CELL.md`](robot_game_project/docs/REAL_CELL.md)에 정리했습니다.
+설비 값, 보정 절차, 실기에서 겪은 문제는 [`docs/REAL_CELL.md`](docs/REAL_CELL.md)에 정리했습니다.
 
 ## 흐름
 
@@ -26,7 +26,6 @@ Ubuntu 24.04와 ROS 2 Jazzy가 필요합니다.
 
 ```bash
 sudo apt install python3-venv python3-tk tesseract-ocr tesseract-ocr-kor   # 가상환경, 관제실 창, 카드 OCR
-cd robot_game_project
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
@@ -42,7 +41,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
 ros2 launch dsr_bringup2 dsr_bringup2_rviz.launch.py mode:=real host:=110.120.1.52 model:=e0509 name:=dsr01 gui:=false
 
-# 셸 2: robot_game_project 에서
+# 셸 2: 저장소 폴더에서
 source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
 ```
 

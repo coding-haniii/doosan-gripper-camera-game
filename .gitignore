@@ -10,7 +10,7 @@ install/
 log/
 
 # 실행 결과 (촬영 사진, 경로 CSV, OCR 기록, 펜 거치대 상태)
-robot_game_project/out/
+out/
 
 # 편집기 백업
 *.bak

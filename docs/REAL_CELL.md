@@ -31,7 +31,7 @@ ros2 launch dsr_bringup2 dsr_bringup2_rviz.launch.py mode:=real host:=110.120.1.
 
 # 셸 2
 source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
-cd robot_game_project
+cd doosan-gripper-camera-game
 .venv/bin/python scripts/preview_maze_path.py         # (선택) 로봇 없이 경로를 사진 위에 그려 확인 → out/maze_path_preview.png
 .venv/bin/python -m robot_games.maze_game --source camera --mode real --execute-motion
 ```
