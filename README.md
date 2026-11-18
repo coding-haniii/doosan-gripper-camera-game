@@ -19,15 +19,19 @@
 
 ## 준비
 
-Ubuntu 24.04, ROS 2 Jazzy, 두산 ROS 2 드라이버(`~/ros2_ws`)가 필요합니다.
+Ubuntu 24.04와 ROS 2 Jazzy가 필요합니다.
+
+1. 두산 ROS 2 드라이버 [doosan-robot2](https://github.com/doosan-robotics/doosan-robot2)의 `jazzy` 브랜치를 `~/ros2_ws`에 빌드합니다. 설치 방법은 그 저장소의 README를 따릅니다. 이 프로젝트는 커밋 `dade65d`(2026-11-02)에서 확인했습니다.
+2. 시스템 패키지와 파이썬 패키지를 설치합니다.
 
 ```bash
+sudo apt install python3-venv python3-tk tesseract-ocr tesseract-ocr-kor   # 가상환경, 관제실 창, 카드 OCR
 cd robot_game_project
-python3 -m venv .venv && .venv/bin/pip install numpy "opencv-python>=4.8,<5" PyYAML "pytest>=8,<10"
-sudo apt install tesseract-ocr tesseract-ocr-kor      # 카드 OCR
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-`requirements.txt`는 ROS 환경을 그대로 freeze한 파일이라 쓰지 않습니다.
+- 가상환경은 시스템 파이썬(3.12)으로 만듭니다. ROS 2 Jazzy의 파이썬 모듈이 3.12용이라, conda 같은 다른 파이썬이 켜져 있으면 끄고 만듭니다.
+- 로봇에 연결하는 PC는 랜선으로 컨트롤러(110.120.1.52)와 같은 대역의 IP를 받아야 합니다. 그리퍼 위치를 읽을 때 컨트롤러가 이 PC로 연결합니다(TCP 20002).
 
 ## 실행
 
@@ -52,11 +56,11 @@ source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
 | 펜 거치대 단독 | `.venv/bin/python -m robot_games.pen_holder pick\|return --execute-motion [--rehearsal]` |
 | 보정·교시 도구 | `.venv/bin/python -m robot_games.calibrate view\|markers\|camera-robot\|poses\|holder\|gripper` |
 
-로봇·카메라 없이 확인할 때는 다음 명령을 씁니다.
+로봇 없이 확인할 때는 다음 명령을 씁니다.
 
 ```bash
-.venv/bin/python -m robot_games.maze_game --source demo          # 미로 mock
-.venv/bin/python scripts/preview_maze_path.py                    # 실기 경로를 사진 위에 그려 확인
+.venv/bin/python -m robot_games.maze_game --source demo          # 미로 mock (카메라도 필요 없음)
+.venv/bin/python scripts/preview_maze_path.py                    # 실기 경로를 사진 위에 그려 확인 (카메라와 마커 보드 필요)
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -p no:cacheprovider tests/
 ```
 
