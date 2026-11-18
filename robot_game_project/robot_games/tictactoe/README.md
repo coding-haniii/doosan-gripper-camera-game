@@ -3,8 +3,8 @@
 터미널에서 프로젝트 폴더로 이동한 뒤 실행합니다.
 
 ```bash
-cd /home/code/Documents/workspace/doosan-gripper-camera-game/robot_game_project
-python3 robot_games/tictactoe/run_camera.py
+cd robot_game_project
+.venv/bin/python robot_games/tictactoe/run_camera.py
 ```
 
 실행기는 RealSense의 RGB 영상을 먼저 확인합니다. 읽을 수 없으면 설정된 기본 카메라로 전환합니다.

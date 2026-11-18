@@ -1,9 +1,9 @@
 """미로 게임 연속 실행:  (1) 카메라 → 미로 풀이 JSON  →  (2) 로봇 좌표 CSV  →  (3) 로봇이 CSV 를 읽어 그림 → 홈.
 
-  bash scripts/run_maze_game.sh --source camera                         # PC mock (구동 없음, 전체 흐름 점검)
-  bash scripts/run_maze_game.sh --source camera --mode real --execute-motion   # 실기 (실측 보정 + 게이트 필요)
-  bash scripts/run_maze_game.sh --source camera --mode real --execute-motion --handoff
-        → (1)(2)까지만 하고 CSV 를 남김. 다른 터미널에서 `run_maze_robot.sh --watch` 가 CSV 를 자동으로 집어 실행.
+  python -m robot_games.maze_game --source camera                         # PC mock (구동 없음, 전체 흐름 점검)
+  python -m robot_games.maze_game --source camera --mode real --execute-motion   # 실기 (실측 보정 + 게이트 필요)
+  python -m robot_games.maze_game --source camera --mode real --execute-motion --handoff
+        → (1)(2)까지만 하고 CSV 를 남김. 다른 터미널의 `python -m robot_games.maze_executor --watch` 가 CSV 를 자동으로 집어 실행.
 """
 from __future__ import annotations
 import argparse

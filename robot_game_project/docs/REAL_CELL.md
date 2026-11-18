@@ -19,7 +19,7 @@
 
 - ArUco `DICT_4X4_50` 50mm 다섯 장을 테이블에 테이프로 고정합니다. 붙인 뒤에는 움직이지 마세요.
 - **보드 = 마커 1, 3, 2, 0 중심**(카메라 화면 기준 TL, TR, BR, BL), 300 × 210mm. 4번은 왼쪽 가운데에 둡니다(보정 오차 검증용).
-- 마커의 로봇 좌표(펜 끝 터치 실측, BASE mm): 1 (449.9, −150.0), 3 (449.9, 150.0), 2 (659.9, 150.0), 0 (660.0, −150.0), 4 (554.9, −150.0) → [configs/field/camera_robot_calibration.json](../configs/field/camera_robot_calibration.json)
+- 마커의 로봇 좌표(BASE mm)는 [configs/field/camera_robot_calibration.json](../configs/field/camera_robot_calibration.json)의 `markers`에 있습니다. 2026-11-14에 마커를 옮기고 다시 쟀으므로 값은 이 파일을 기준으로 봅니다(갱신 내용은 같은 파일의 `markers_note`).
 - 미로 종이는 마커 사각형 안 **아무 데나** 놓으면 됩니다. 흰 종이가 흰 테이블 위에 작게 있으면 종이 자동 검출이 실패하므로 마커로 보드를 잡습니다.
 
 ## 미로 그리기
